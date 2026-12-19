@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoMVT: Rethinking Multi-View Point Tracking through Geometric Reasoning</title>
+  <meta name="description" content="GeoMVT uses calibrated cameras to track points across views and recover 3D motion without depth input. Explore results on four benchmarks.">
+  <meta property="og:title" content="GeoMVT: Rethinking Multi-View Point Tracking through Geometric Reasoning">
+  <meta property="og:image" content="https://chenjiahongbq.github.io/GeoMVT/assets/dexycb-geomvt-1.webp">
+  <link rel="icon" href="tracks.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span>GeoMVT:</span> Rethinking Multi-View Point Tracking<br> through Geometric Reasoning</h1>
+  <div class="authors">
+    <span>Jiahong Chen<sup>1,2</sup></span>
+    <span>Jinghao Wang<sup>1,2</sup></span>
+    <span>Zi Wang<sup>1,2,*</sup></span>
+    <span>Banglei Guan<sup>1,2</sup></span>
+    <span>Yueneng Yang<sup>1</sup></span>
+    <span>Dewen Hu<sup>3</sup></span>
+    <span>Qifeng Yu<sup>1,2</sup></span>
+  </div>
+  <div class="institutes">
+    <div><sup>1</sup>College of Aerospace Science and Engineering, National University of Defense Technology</div>
+    <div><sup>2</sup>Hunan Provincial Key Laboratory of Image Measurement and Vision Navigation</div>
+    <div><sup>3</sup>College of Intelligence Science and Technology, National University of Defense Technology</div>
+    <small>* Corresponding author</small>
+  </div>
+  <nav aria-label="Project links">
+    <a href="#videos"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>Videos</a>
+    <a href="#method"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Method</a>
+    <a href="#results"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></svg>Results</a>
+    <a href="https://github.com/chenjiahongbq/GeoMVT"><svg viewBox="0 0 24 24"><path d="M9 22v-3.5c-4.6 1.5-4.6-2.5-6-3M15 22v-4c0-1.1-.4-1.7-.9-2.1 3.4-.4 6.9-1.6 6.9-7a5 5 0 0 0-1.4-3.5C20 4.2 20 3 19.5 2c0 0-1.1-.5-4 1.3a14 14 0 0 0-7 0C5.6 1.5 4.5 2 4.5 2 4 3 4 4.2 4.4 5.4A5 5 0 0 0 3 9c0 5.3 3.5 6.5 6.9 6.9-.5.4-.9 1-.9 2.1v1"/></svg>GitHub</a>
+    <a href="#citation"><svg viewBox="0 0 24 24"><path d="M9 4C4 4 8 12 3 12c5 0 1 8 6 8M15 4c5 0 1 8 6 8-5 0-1 8-6 8"/></svg>BibTeX</a>
+  </nav>
+</header>
+<main>
+  <figure class="showcase" aria-label="Multi-view tracking examples">
+    <div class="views">
+      <canvas width="512" height="384" data-row="3" aria-label="Camera view 1"></canvas>
+      <canvas width="512" height="384" data-row="1" aria-label="Camera view 2"></canvas>
+      <canvas width="512" height="384" data-row="0" aria-label="Camera view 3"></canvas>
+      <canvas width="512" height="384" data-row="2" aria-label="Camera view 4"></canvas>
+    </div>
+    <div class="controls">
+      <div class="datasets" role="group" aria-label="Dataset">
+        <button data-set="dexycb" aria-pressed="true">DexYCB</button>
+        <button data-set="panoptic" aria-pressed="false">Panoptic Studio</button>
+        <button data-set="kubric" aria-pressed="false">MV-Kubric</button>
+        <button data-set="harmony" aria-pressed="false">Harmony4D</button>
+      </div>
+      <div class="switch" role="group" aria-label="Tracking method">
+        <button data-model="geomvt" aria-pressed="true">GeoMVT</button>
+        <button data-model="mvtap" aria-pressed="false">MV-TAP</button>
+        <button data-model="gt" aria-pressed="false">Ground truth</button>
+      </div>
+      <button id="play">Play</button>
+    </div>
+    <figcaption><strong>GeoMVT</strong> tracks the same points across camera views and recovers their 3D trajectories without depth input.</figcaption>
+  </figure>
+  <section class="abstract">
+    <h2>Abstract</h2>
+    <p>We introduce <strong>GeoMVT</strong>, a depth-free multi-view point tracker for accurate 2D tracking and reliable 3D motion recovery. Our key idea is to use calibrated camera geometry to guide how views exchange information during tracking. Two stages work together: epipolar-guided geometric transform attention (EpiGTA) aggregates local correlations across views, and a geometry-guided transformer updates the point trajectories. The updated positions determine where to sample features and how to assess geometric compatibility in the next iteration.</p>
+    <p>We train GeoMVT on 12,000 synthetic multi-view sequences generated with Kubric. On four benchmarks, GeoMVT improves 2D tracking over existing multi-view trackers. Triangulating the resulting trajectories yields competitive 3D tracking, surpassing dedicated 3D trackers on multiple real-world benchmarks without depth input.</p>
+  </section>
+  <section id="method">
+    <h2>Method</h2>
+    <button class="zoom"><img loading="lazy" src="assets/pipeline.webp" alt="GeoMVT pipeline from multi-view RGB and camera calibration through correlation aggregation, iterative updates and triangulation"></button>
+    <p><strong>Cross-view correlation aggregation.</strong> A shared encoder extracts features from each frame. For each point, EpiGTA uses relative camera transformations to compare local correlations across views. Epipolar guidance reduces the weight of geometrically inconsistent observations.</p>
+    <p><strong>Geometry-guided iterative updates.</strong> The transformer refines positions, visibility and confidence across time, views and points. It keeps the geometric transformations but omits the epipolar penalty so that other views can help correct a drifting track.</p>
+    <p><strong>3D recovery.</strong> We triangulate the final 2D tracks, weighting each observation by predicted visibility and confidence.</p>
+  </section>
+  <section id="videos">
+    <h2>Qualitative Comparisons</h2>
+    <div class="datasets" role="group" aria-label="Video dataset">
+      <button data-scene="dexycb" aria-pressed="true">DexYCB</button>
+      <button data-scene="panoptic" aria-pressed="false">Panoptic Studio</button>
+      <button data-scene="kubric" aria-pressed="false">MV-Kubric</button>
+      <button data-scene="harmony" aria-pressed="false">Harmony4D</button>
+    </div>
+    <h3>2D point tracking</h3>
+    <video id="tracks" src="assets/dexycb_2d.mp4" poster="assets/dexycb_2d.jpg" controls loop muted playsinline aria-label="2D tracking comparison"></video>
+    <p class="note">Each row shows a different camera view. Columns compare MV-TAP, GeoMVT (Ours) and ground truth (GT).</p>
+    <h3>3D trajectory recovery</h3>
+    <video id="motion" src="assets/dexycb_3d.mp4" poster="assets/dexycb_3d.jpg" controls loop muted playsinline preload="none" aria-label="3D tracking comparison"></video>
+    <p class="note">MVTracker uses depth input. GeoMVT (Ours) uses only calibrated RGB views. GT denotes ground truth.</p>
+  </section>
+  <section id="results">
+    <h2>Quantitative Results</h2>
+    <div class="switch" role="group" aria-label="Evaluation metric">
+      <button data-metric="aj2" aria-pressed="true">2D AJ</button>
+      <button data-metric="aj3" aria-pressed="false">3D AJ</button>
+      <button data-metric="mte" aria-pressed="false">3D MTE</button>
+    </div>
+    <div class="table-scroll" tabindex="0">
+      <table>
+        <caption>Average Jaccard (AJ) · Higher is better</caption>
+        <thead><tr><th>Method</th><th>DexYCB</th><th>Panoptic Studio</th><th>MV-Kubric</th><th>Harmony4D</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note" id="finding" aria-live="polite"></p>
+  </section>
+  <section id="citation">
+    <h2>BibTeX</h2>
+    <button id="copy" aria-live="polite">Copy BibTeX</button>
+    <pre><code>@misc{chen2026geomvt,
+  title  = {{GeoMVT}: Rethinking Multi-View Point Tracking through Geometric Reasoning},
+  author = {Chen, Jiahong and Wang, Jinghao and Wang, Zi and Guan, Banglei and
+            Yang, Yueneng and Hu, Dewen and Yu, Qifeng},
+  year   = {2026},
+  url    = {https://chenjiahongbq.github.io/GeoMVT/}
+}</code></pre>
+  </section>
+</main>
+<footer>Project page typography inspired by <a href="https://ethz-vlg.github.io/mvtracker/">MVTracker</a>.</footer>
+<dialog aria-label="Enlarged figure"><button id="close" aria-label="Close figure">×</button><img alt=""></dialog>
+</body>
+</html>

@@ -1,0 +1,93 @@
+*{box-sizing:border-box}
+:root{--ink:#30343a;--blue:#087bbf;--title:"Google Sans",Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:2rem}
+body{margin:0;color:var(--ink);font:1rem/1.65 "Noto Sans",Arial,sans-serif}
+h1,h2,h3,header,button,figcaption{font-family:var(--title)}
+a{color:var(--blue);text-decoration:none}
+button{font-size:1rem;cursor:pointer;color:inherit;border:0;background:none;padding:0;font-weight:500}
+:focus-visible{outline:3px solid #329ce3;outline-offset:4px}
+header,main,footer{width:min(94%,1080px);margin:auto;text-align:center}
+header{padding-top:clamp(2rem,4vw,3.8rem)}
+h1{font-size:clamp(2.05rem,3.65vw,2.95rem);line-height:1.13;letter-spacing:-.034em;font-weight:600;margin:0 auto .53em;text-wrap:balance}
+h1 span{color:#136fbe;font-weight:700}
+.authors,nav,.controls,.datasets,.switch{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.authors{gap:0 1.15rem;color:var(--blue);font-size:1.22rem;line-height:1.6;margin:auto;max-width:670px;text-wrap:balance}
+.authors span{white-space:nowrap}
+sup{font-size:.66em;line-height:0;margin:0 .13em}
+.institutes{color:#45484d;margin:.7rem auto 0;font-size:1.03rem;line-height:1.45}
+small{display:block;color:#686c71;margin-top:.35rem;font-size:.89rem}
+nav{gap:.45rem;margin:1.3rem auto 2.2rem}
+nav a{background:#343434;color:#fff;display:flex;gap:.45em;align-items:center;border-radius:2em;line-height:1;padding:.73em 1.07em;font-weight:500}
+nav svg{width:1.08em;height:1.08em;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+nav a:hover{background:#126cb1}
+.showcase{margin:0}
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;overflow:hidden;border-radius:9px}
+canvas{width:100%;height:auto;display:block;background-size:cover}
+canvas:nth-child(1){background-image:url(assets/dexycb-geomvt-1.webp)}
+canvas:nth-child(2){background-image:url(assets/dexycb-geomvt-2.webp)}
+canvas:nth-child(3){background-image:url(assets/dexycb-geomvt-3.webp)}
+canvas:nth-child(4){background-image:url(assets/dexycb-geomvt-4.webp)}
+.controls{gap:.8rem 1.35rem;margin:1rem auto 1.35rem}
+.datasets{gap:.1rem 1.4rem}
+.datasets button{padding:.32rem 0;border-bottom:2px solid transparent}
+.datasets button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.switch{display:inline-flex;background:#f0f2f5;border-radius:2em;padding:3px}
+.switch button,#play,#copy{border-radius:2em;padding:.45em .9em;font-size:.94rem;line-height:1.45}
+.switch button[aria-pressed=true]{color:white;background:#166fb5}
+button:hover{color:var(--blue)}
+#play,#copy{border:1px solid #cdd4dc}
+#play{width:5rem}
+figcaption{font-size:1.32rem;line-height:1.4;max-width:800px;margin:auto;text-wrap:balance}
+section{margin:4rem auto;max-width:960px}
+h2{font-size:2rem;letter-spacing:-.02em;font-weight:600;line-height:1.2;margin:0 auto 1.25rem}
+h3{font-size:1.32rem;font-weight:500;margin:1.8rem 0 .85rem}
+p{max-width:795px;margin:1em auto;text-align:left}
+.zoom{display:block;cursor:zoom-in;width:100%;margin:1.75rem auto 2rem}
+img,video{width:100%;display:block}
+video{margin:auto;max-height:82vh;object-fit:contain;aspect-ratio:3552/1204}
+#tracks{max-width:680px;aspect-ratio:3072/3172}
+.note,caption{color:#555e68;text-align:center;text-wrap:balance}
+.table-scroll{overflow-x:auto;margin:1.25rem auto 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+caption{margin-bottom:.85rem}
+th,td{padding:.64em .92em;border-bottom:1px solid #e0e5ea}
+th:first-child{text-align:left}
+thead{background:#f3f5f7}
+tbody th{font-weight:500}
+tbody tr:last-child{color:#08588f;background:#edf7ff}
+#citation{position:relative}
+#copy{position:absolute;right:0;top:0}
+pre{margin:0;text-align:left;background:#f5f6f8;padding:1.5em;border-radius:8px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
+footer{font-size:.9rem;color:#697079;padding:0 0 2rem}
+dialog{border:0;border-radius:12px;padding:2.5rem 1rem 1rem;width:min(96vw,1800px)}
+dialog img{max-height:80vh;object-fit:contain}
+dialog::backdrop{background:#111a}
+#close{position:absolute;right:12px;top:0;font-size:2rem;line-height:1.2}
+@media(max-width:850px){
+ .views{grid-template-columns:repeat(2,1fr)}
+ h1 br{display:none}
+ .authors{font-size:1.1rem}
+ .controls{gap:.7rem}
+ .controls .datasets{width:100%}
+}
+@media(max-width:600px){
+ header,main{width:92%}
+ h1{font-size:1.87rem}
+ .institutes{font-size:.9rem}
+ .institutes div{margin-bottom:.35rem}
+ .authors{font-size:1rem;gap:0 .8em}
+ nav{max-width:340px;margin-bottom:1.55rem}
+ nav a{font-size:.9rem;padding:.75em .93em}
+ .datasets{gap:.8rem}
+ .datasets button,.switch button,#play{font-size:.875rem}
+ .switch button{padding:.45em .64em}
+ #play{width:4rem;padding:.45em .3em}
+ figcaption{font-size:1.12rem}
+ section{margin:2.8rem auto}
+ h2{font-size:1.68rem}
+ #citation h2{text-align:left}
+ pre{padding:1rem}
+ th,td{padding:.55em}
+}
+@media(max-width:420px){.datasets{display:grid;grid-template-columns:1fr 1fr;gap:.15rem 1.2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
