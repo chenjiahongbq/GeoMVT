@@ -46,11 +46,16 @@ tracks.addEventListener("loadeddata", draw);
 tracks.addEventListener("seeked", draw);
 tracks.addEventListener("play", () => play.textContent = "Pause");
 tracks.addEventListener("pause", () => play.textContent = "Play");
-function start() {
-  tracks.play().catch(() => { play.textContent = "Play"; });
+function start(player) {
+  player.play().catch(() => {
+    if (player === tracks && player.paused) play.textContent = "Play";
+  });
 }
-play.onclick = () => tracks.paused ? start() : tracks.pause();
-if (!reduced.matches) start();
+play.onclick = () => tracks.paused ? start(tracks) : tracks.pause();
+if (!reduced.matches) {
+  start(tracks);
+  start(motion);
+}
 
 all("[data-set], [data-scene]").forEach(button => {
   button.onclick = () => {
@@ -67,8 +72,8 @@ all("[data-set], [data-scene]").forEach(button => {
       player.src = path + ".mp4";
     }
     loadPoster();
-    if (runTracks) start();
-    if (runMotion) motion.play().catch(() => {});
+    if (runTracks) start(tracks);
+    if (runMotion) start(motion);
   };
 });
 all("[data-model]").forEach(button => {
