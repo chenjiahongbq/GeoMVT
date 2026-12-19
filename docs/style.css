@@ -6,7 +6,7 @@ h1,h2,h3,header,button{font-family:var(--title)}
 a{color:var(--blue);text-decoration:none}
 button{font-size:1rem;cursor:pointer;color:inherit;border:0;background:none;padding:0;font-weight:500}
 :focus-visible{outline:3px solid #329ce3;outline-offset:4px}
-header,main,footer{width:min(94%,1080px);margin:auto;text-align:center}
+header,main{width:min(94%,1080px);margin:auto;text-align:center}
 header{padding-top:clamp(2rem,4vw,3.8rem)}
 h1{font-size:clamp(2.05rem,3.65vw,2.95rem);line-height:1.13;letter-spacing:-.034em;font-weight:600;margin:0 auto .53em;text-wrap:balance}
 h1 span{color:#136fbe;font-weight:700}
@@ -50,8 +50,8 @@ img,video{width:100%;display:block}
 video{margin:auto;max-height:82vh;object-fit:contain;aspect-ratio:3552/1204}
 #tracks{max-width:680px;aspect-ratio:3072/3172}
 #results{max-width:1080px}
-.note,.legend,.source{color:#555e68;text-align:center;text-wrap:balance}
-.legend{max-width:900px}
+.source{color:#555e68;text-align:center;text-wrap:balance}
+.note{max-width:none;text-align:justify;hyphens:auto}
 .table-scroll{overflow-x:auto;margin:1.25rem auto 0}
 table{width:100%;border-spacing:0;white-space:nowrap;font-size:.9rem;font-variant-numeric:tabular-nums;border-block:2px solid #364453}
 th,td{padding:.39em .42em;border-bottom:1px solid #e0e5ea;line-height:1.45}
@@ -75,7 +75,6 @@ sub{font-size:.72em}
 #citation{position:relative}
 #copy{position:absolute;right:0;top:0}
 pre{margin:0;text-align:left;background:#f5f6f8;padding:1.5em;border-radius:8px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
-footer{font-size:.9rem;color:#697079;padding:0 0 2rem}
 dialog{border:0;border-radius:12px;padding:2.5rem 1rem 1rem;width:min(96vw,1800px)}
 dialog img{max-height:80vh;object-fit:contain}
 dialog::backdrop{background:#111a}

@@ -110,7 +110,6 @@
   </section>
   <section id="results">
     <h2>Quantitative Results</h2>
-    <p class="legend">Depth indicates whether a method requires depth input. 4K denotes training on 4,000 sequences. MTE is measured in centimeters. <strong>Bold</strong> and <u>underlined</u> values indicate the best and second-best results.</p>
     <h3 id="tracking-2d">2D point tracking</h3>
     <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tracking-2d">
       <table class="metrics-2d" aria-labelledby="tracking-2d">
@@ -190,7 +189,10 @@
         </tbody>
       </table>
     </div>
-    <p class="note">GeoMVT improves 2D AJ on all four benchmarks, including when both models train on the same 4,000 synthetic sequences (4K).</p>
+    <p class="note"><strong>Quantitative comparison in 2D point tracking.</strong>
+      We report results on DexYCB (Chao et al., 2021), Panoptic Studio (Joo et al., 2015), Multi-View Kubric (Greff et al., 2022), and Harmony4D (Khirodkar et al., 2024).
+      “Depth” indicates whether depth input is required.
+      “4K” denotes models trained on 4K video sequences.</p>
     <h3 id="tracking-3d">3D point tracking</h3>
     <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tracking-3d">
       <table class="metrics-3d" aria-labelledby="tracking-3d">
@@ -275,7 +277,9 @@
         </tbody>
       </table>
     </div>
-    <p class="note">Without depth input, GeoMVT surpasses MVTracker on DexYCB and Harmony4D. MVTracker leads on Panoptic Studio and MV-Kubric. GeoMVT reduces 3D error relative to MV-TAP on all four benchmarks using the same triangulation procedure.</p>
+    <p class="note"><strong>Quantitative comparison in 3D point tracking.</strong>
+      We report results on DexYCB (Chao et al., 2021), Panoptic Studio (Joo et al., 2015), Multi-View Kubric (Greff et al., 2022), and Harmony4D (Khirodkar et al., 2024).
+      For a fair comparison, MV-TAP and our method use the same triangulation procedure to recover 3D trajectories.</p>
   </section>
   <section id="citation">
     <h2>BibTeX</h2>
@@ -292,7 +296,6 @@ note={under review}
 }</code></pre>
   </section>
 </main>
-<footer>Project page typography inspired by <a href="https://ethz-vlg.github.io/mvtracker/">MVTracker</a>.</footer>
 <dialog aria-label="Enlarged figure"><button id="close" aria-label="Close figure">×</button><img alt=""></dialog>
 </body>
 </html>
