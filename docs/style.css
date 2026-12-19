@@ -16,7 +16,9 @@ h1 span{color:#136fbe;font-weight:700}
 sup{font-size:.66em;line-height:0;margin:0 .13em}
 .institutes{color:#45484d;margin:.7rem auto 0;font-size:1.03rem;line-height:1.45}
 small{display:block;color:#686c71;margin-top:.35rem;font-size:.89rem}
-nav{gap:.45rem;margin:1.3rem auto 2.2rem}
+.venue{display:flex;align-items:center;justify-content:center;gap:.42rem;font-size:1.38rem;font-weight:600;margin-top:.7rem}
+.venue svg{width:1.85em;height:auto}
+nav{gap:.45rem;margin:.85rem auto 2.2rem}
 nav a,nav button{background:#343434;color:#fff;display:flex;gap:.45em;align-items:center;border-radius:2em;line-height:1;padding:.73em 1.07em;font-weight:500;min-height:2.55em}
 nav button:disabled{color:#fff;background:#62666b;cursor:default;opacity:1}
 nav svg{width:1.08em;height:1.08em;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
@@ -42,7 +44,7 @@ section{margin:4rem auto;max-width:960px}
 h2{font-size:2rem;letter-spacing:-.02em;font-weight:600;line-height:1.2;margin:0 auto 1.25rem}
 h3{font-size:1.32rem;font-weight:500;margin:1.8rem 0 .85rem}
 p{max-width:795px;margin:1em auto;text-align:left}
-.abstract p,#method p{max-width:none}
+.abstract p,#method p{max-width:none;text-align:justify;hyphens:auto}
 .zoom{display:block;cursor:zoom-in;width:100%;margin:1.75rem auto 2rem}
 img,video{width:100%;display:block}
 video{margin:auto;max-height:82vh;object-fit:contain;aspect-ratio:3552/1204}
