@@ -49,15 +49,29 @@ p{max-width:795px;margin:1em auto;text-align:left}
 img,video{width:100%;display:block}
 video{margin:auto;max-height:82vh;object-fit:contain;aspect-ratio:3552/1204}
 #tracks{max-width:680px;aspect-ratio:3072/3172}
-.note,caption{color:#555e68;text-align:center;text-wrap:balance}
+#results{max-width:1080px}
+.note,.legend,.source{color:#555e68;text-align:center;text-wrap:balance}
+.legend{max-width:900px}
 .table-scroll{overflow-x:auto;margin:1.25rem auto 0}
-table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
-caption{margin-bottom:.85rem}
-th,td{padding:.64em .92em;border-bottom:1px solid #e0e5ea}
-th:first-child{text-align:left}
-thead{background:#f3f5f7}
-tbody th{font-weight:500}
-tbody tr:last-child{color:#08588f;background:#edf7ff}
+table{width:100%;border-spacing:0;white-space:nowrap;font-size:.9rem;font-variant-numeric:tabular-nums;border-block:2px solid #364453}
+th,td{padding:.39em .42em;border-bottom:1px solid #e0e5ea;line-height:1.45}
+th{font-weight:600}
+thead tr:first-child th,.group th{text-align:left}
+thead tr:first-child th:not(:first-child){text-align:center}
+thead tr:first-child th[colspan]{border-left:1px solid #d6dce4}
+thead th{background:#f3f5f7}
+tbody tr{background:white}
+tbody th{font-weight:500;text-align:left}
+th[scope="row"],th[rowspan]:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 #d6dce4}
+th[scope="row"]{background:inherit}
+.metrics-2d td:nth-child(3n),.metrics-2d thead tr:last-child th:nth-child(3n+1),
+.metrics-3d td:nth-child(4n+3),.metrics-3d thead tr:last-child th:nth-child(4n+1){border-left:1px solid #d6dce4}
+.group th{color:#586575;font-style:italic;background:#fafbfc}
+.ours{color:#064e80;background:#e9f4ff}
+.ours th{font-weight:600}
+u{text-underline-offset:.16em}
+sub{font-size:.72em}
+.source{font-size:.94rem}
 #citation{position:relative}
 #copy{position:absolute;right:0;top:0}
 pre{margin:0;text-align:left;background:#f5f6f8;padding:1.5em;border-radius:8px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}

@@ -110,29 +110,185 @@
   </section>
   <section id="results">
     <h2>Quantitative Results</h2>
-    <div class="switch" role="group" aria-label="Evaluation metric">
-      <button data-metric="aj2" aria-pressed="true">2D AJ</button>
-      <button data-metric="aj3" aria-pressed="false">3D AJ</button>
-      <button data-metric="mte" aria-pressed="false">3D MTE</button>
-    </div>
-    <div class="table-scroll" tabindex="0">
-      <table>
-        <caption>Average Jaccard (AJ) · Higher is better</caption>
-        <thead><tr><th>Method</th><th>DexYCB</th><th>Panoptic Studio</th><th>MV-Kubric</th><th>Harmony4D</th></tr></thead>
-        <tbody></tbody>
+    <p class="legend">Depth indicates whether a method requires depth input. 4K denotes training on 4,000 sequences. MTE is measured in centimeters. <strong>Bold</strong> and <u>underlined</u> values indicate the best and second-best results.</p>
+    <h3 id="tracking-2d">2D point tracking</h3>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tracking-2d">
+      <table class="metrics-2d" aria-labelledby="tracking-2d">
+        <thead>
+          <tr><th scope="col" rowspan="2">Method</th><th scope="col" rowspan="2">Depth</th>
+            <th scope="colgroup" colspan="3">DexYCB</th><th scope="colgroup" colspan="3">Panoptic Studio</th><th scope="colgroup" colspan="3">Multi-View Kubric</th><th scope="colgroup" colspan="3">Harmony4D</th></tr>
+          <tr><th scope="col">AJ↑</th><th scope="col">δ<sub>avg</sub>↑</th><th scope="col">OA↑</th>
+              <th scope="col">AJ↑</th><th scope="col">δ<sub>avg</sub>↑</th><th scope="col">OA↑</th>
+              <th scope="col">AJ↑</th><th scope="col">δ<sub>avg</sub>↑</th><th scope="col">OA↑</th>
+              <th scope="col">AJ↑</th><th scope="col">δ<sub>avg</sub>↑</th><th scope="col">OA↑</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th scope="rowgroup" colspan="14">Single-view input</th></tr>
+          <tr><th scope="row">TAPIR</th><td><span aria-label="No">✗</span></td>
+            <td>29.6</td><td>43.9</td><td>66.4</td>
+            <td>22.1</td><td>39.3</td><td>60.0</td>
+            <td>39.6</td><td>57.3</td><td>78.0</td>
+            <td>32.6</td><td>61.2</td><td>60.7</td></tr>
+          <tr><th scope="row">CoTracker2</th><td><span aria-label="No">✗</span></td>
+            <td>37.5</td><td>62.5</td><td>69.4</td>
+            <td>36.3</td><td>58.9</td><td>71.1</td>
+            <td>38.8</td><td>60.1</td><td>78.1</td>
+            <td>34.8</td><td>65.8</td><td>63.0</td></tr>
+          <tr><th scope="row">LocoTrack</th><td><span aria-label="No">✗</span></td>
+            <td>38.7</td><td>55.8</td><td>74.1</td>
+            <td>34.9</td><td>56.1</td><td>67.5</td>
+            <td>40.6</td><td>60.1</td><td>76.3</td>
+            <td>35.5</td><td>65.8</td><td>62.0</td></tr>
+          <tr><th scope="row">CoTracker3</th><td><span aria-label="No">✗</span></td>
+            <td>41.5</td><td>59.6</td><td>76.4</td>
+            <td>39.9</td><td>62.5</td><td>71.9</td>
+            <td>40.0</td><td>58.8</td><td>75.9</td>
+            <td>36.6</td><td>67.2</td><td>62.0</td></tr>
+          <tr><th scope="row">TAPNext</th><td><span aria-label="No">✗</span></td>
+            <td>39.6</td><td>57.7</td><td>71.9</td>
+            <td>36.2</td><td>60.1</td><td>66.8</td>
+            <td>48.1</td><td>69.0</td><td>82.4</td>
+            <td>37.1</td><td>68.0</td><td>67.1</td></tr>
+          <tr><th scope="row">SpatialTracker</th><td><span aria-label="Yes">✓</span></td>
+            <td>23.2</td><td>43.3</td><td>61.8</td>
+            <td>19.7</td><td>40.5</td><td>59.6</td>
+            <td>34.7</td><td>56.1</td><td>75.2</td>
+            <td>34.7</td><td>66.5</td><td>62.9</td></tr>
+          <tr><th scope="row">TAPIP3D</th><td><span aria-label="Yes">✓</span></td>
+            <td>29.1</td><td>43.4</td><td>66.1</td>
+            <td>41.9</td><td>62.2</td><td>78.9</td>
+            <td>45.3</td><td>67.9</td><td>79.4</td>
+            <td>34.2</td><td>65.7</td><td>61.5</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="group"><th scope="rowgroup" colspan="14">Multi-view input</th></tr>
+          <tr><th scope="row">MVTracker</th><td><span aria-label="Yes">✓</span></td>
+            <td>–</td><td>48.4</td><td>–</td>
+            <td>–</td><td>62.4</td><td>–</td>
+            <td>–</td><td>64.1</td><td>–</td>
+            <td>–</td><td>52.5</td><td>–</td></tr>
+          <tr><th scope="row">MV-TAP</th><td><span aria-label="No">✗</span></td>
+            <td>44.2</td><td>61.9</td><td>78.3</td>
+            <td>40.3</td><td>62.8</td><td>73.1</td>
+            <td>45.7</td><td>64.6</td><td>78.7</td>
+            <td>36.9</td><td>67.8</td><td>63.0</td></tr>
+          <tr><th scope="row">MV-TAP (4K)</th><td><span aria-label="No">✗</span></td>
+            <td>45.9</td><td>63.3</td><td>77.7</td>
+            <td>43.9</td><td>67.4</td><td>74.8</td>
+            <td>50.9</td><td>69.3</td><td>82.3</td>
+            <td>38.5</td><td>71.0</td><td>69.0</td></tr>
+          <tr class="ours"><th scope="row">GeoMVT (Ours) (4K)</th><td><span aria-label="No">✗</span></td>
+            <td><u>51.4</u></td><td><u>69.0</u></td><td><u>84.4</u></td>
+            <td><u>50.9</u></td><td><u>72.4</u></td><td><u>81.5</u></td>
+            <td><u>59.5</u></td><td><u>77.6</u></td><td><u>87.4</u></td>
+            <td><u>44.7</u></td><td><u>75.1</u></td><td><u>72.2</u></td></tr>
+          <tr class="ours"><th scope="row">GeoMVT (Ours)</th><td><span aria-label="No">✗</span></td>
+            <td><strong>55.1</strong></td><td><strong>72.3</strong></td><td><strong>86.9</strong></td>
+            <td><strong>54.1</strong></td><td><strong>75.2</strong></td><td><strong>82.9</strong></td>
+            <td><strong>66.4</strong></td><td><strong>82.5</strong></td><td><strong>90.5</strong></td>
+            <td><strong>46.9</strong></td><td><strong>77.4</strong></td><td><strong>72.6</strong></td></tr>
+        </tbody>
       </table>
     </div>
-    <p class="note" id="finding" aria-live="polite"></p>
+    <p class="note">GeoMVT improves 2D AJ on all four benchmarks, including when both models train on the same 4,000 synthetic sequences (4K).</p>
+    <h3 id="tracking-3d">3D point tracking</h3>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tracking-3d">
+      <table class="metrics-3d" aria-labelledby="tracking-3d">
+        <thead>
+          <tr><th scope="col" rowspan="2">Method</th><th scope="col" rowspan="2">Depth</th>
+            <th scope="colgroup" colspan="4">DexYCB</th><th scope="colgroup" colspan="4">Panoptic Studio</th><th scope="colgroup" colspan="4">Multi-View Kubric</th><th scope="colgroup" colspan="4">Harmony4D</th></tr>
+          <tr><th scope="col">AJ↑</th><th scope="col">δ<sub>avg</sub>↑</th><th scope="col">OA↑</th><th scope="col">MTE↓</th>
+              <th scope="col">AJ↑</th><th scope="col">δ<sub>avg</sub>↑</th><th scope="col">OA↑</th><th scope="col">MTE↓</th>
+              <th scope="col">AJ↑</th><th scope="col">δ<sub>avg</sub>↑</th><th scope="col">OA↑</th><th scope="col">MTE↓</th>
+              <th scope="col">AJ↑</th><th scope="col">δ<sub>avg</sub>↑</th><th scope="col">OA↑</th><th scope="col">MTE↓</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th scope="rowgroup" colspan="18">Single-view input</th></tr>
+          <tr><th scope="row">SpatialTracker</th><td><span aria-label="Yes">✓</span></td>
+            <td>13.5</td><td>21.4</td><td>60.8</td><td>91.6</td>
+            <td>41.1</td><td>52.7</td><td>78.8</td><td>20.4</td>
+            <td>14.9</td><td>23.4</td><td>51.0</td><td>35.0</td>
+            <td>3.4</td><td>5.8</td><td>63.8</td><td>307.6</td></tr>
+          <tr><th scope="row">SceneTracker</th><td><span aria-label="Yes">✓</span></td>
+            <td>–</td><td>44.0</td><td>–</td><td>72.6</td>
+            <td>–</td><td>80.4</td><td>–</td><td>8.0</td>
+            <td>–</td><td>18.6</td><td>–</td><td>39.7</td>
+            <td>–</td><td>15.6</td><td>–</td><td>243.9</td></tr>
+          <tr><th scope="row">DELTA</th><td><span aria-label="Yes">✓</span></td>
+            <td>30.1</td><td>45.0</td><td>55.7</td><td>98.3</td>
+            <td>67.8</td><td>84.5</td><td>76.7</td><td>6.1</td>
+            <td>25.7</td><td>38.3</td><td>54.7</td><td>28.5</td>
+            <td>13.6</td><td>19.6</td><td>44.8</td><td>244.5</td></tr>
+          <tr><th scope="row">SpatialTrackerV2</th><td><span aria-label="Yes">✓</span></td>
+            <td>33.0</td><td>43.7</td><td>77.2</td><td>53.5</td>
+            <td>64.4</td><td>79.0</td><td>78.4</td><td>18.4</td>
+            <td>22.7</td><td>33.1</td><td>53.5</td><td>32.2</td>
+            <td>8.5</td><td>14.8</td><td>56.5</td><td>248.4</td></tr>
+          <tr><th scope="row">TAPIP3D</th><td><span aria-label="Yes">✓</span></td>
+            <td>49.2</td><td>74.8</td><td>65.2</td><td>3.4</td>
+            <td>79.9</td><td>92.8</td><td>85.5</td><td>3.6</td>
+            <td>42.6</td><td><u>71.1</u></td><td>54.7</td><td>2.8</td>
+            <td>40.7</td><td>54.9</td><td>79.6</td><td>17.6</td></tr>
+          <tr><th scope="row">TrajVG</th><td><span aria-label="No">✗</span></td>
+            <td>17.5</td><td>22.9</td><td>92.8</td><td>19.4</td>
+            <td>23.3</td><td>26.5</td><td>97.7</td><td>33.5</td>
+            <td>4.4</td><td>6.3</td><td>87.5</td><td>23.7</td>
+            <td>18.4</td><td>23.2</td><td><u>95.5</u></td><td>46.3</td></tr>
+          <tr><th scope="row">TrackCraft3R</th><td><span aria-label="Yes">✓</span></td>
+            <td>18.1</td><td>31.7</td><td>54.7</td><td>16.5</td>
+            <td>42.0</td><td>66.3</td><td>63.3</td><td>11.0</td>
+            <td>12.0</td><td>19.8</td><td>51.5</td><td>12.5</td>
+            <td>20.6</td><td>33.5</td><td>60.5</td><td>28.5</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="group"><th scope="rowgroup" colspan="18">Multi-view input</th></tr>
+          <tr><th scope="row">MVTracker</th><td><span aria-label="Yes">✓</span></td>
+            <td>73.3</td><td>81.0</td><td><strong>93.0</strong></td><td>1.7</td>
+            <td><strong>91.4</strong></td><td><strong>94.6</strong></td><td><strong>98.3</strong></td><td>3.2</td>
+            <td><strong>68.9</strong></td><td><strong>80.7</strong></td><td><strong>90.7</strong></td><td><strong>1.3</strong></td>
+            <td>60.8</td><td>68.9</td><td><strong>95.7</strong></td><td>11.9</td></tr>
+          <tr><th scope="row">MV-TAP</th><td><span aria-label="No">✗</span></td>
+            <td>72.6</td><td>81.1</td><td><u>92.9</u></td><td>1.7</td>
+            <td>80.1</td><td>85.7</td><td>97.6</td><td>5.4</td>
+            <td>30.7</td><td>39.1</td><td>89.2</td><td>11.8</td>
+            <td>52.0</td><td>60.6</td><td><strong>95.7</strong></td><td>19.7</td></tr>
+          <tr><th scope="row">LAPA</th><td><span aria-label="No">✗</span></td>
+            <td>48.4</td><td>57.3</td><td>80.1</td><td>8.8</td>
+            <td>75.2</td><td>81.1</td><td>91.7</td><td>9.0</td>
+            <td>16.1</td><td>19.1</td><td>61.5</td><td>22.4</td>
+            <td>26.0</td><td>33.8</td><td>70.7</td><td>57.3</td></tr>
+          <tr><th scope="row">MV-TAP (4K)</th><td><span aria-label="No">✗</span></td>
+            <td>69.4</td><td>77.4</td><td>92.8</td><td>2.0</td>
+            <td>81.6</td><td>86.8</td><td>97.0</td><td>5.1</td>
+            <td>29.4</td><td>37.2</td><td>88.9</td><td>10.7</td>
+            <td>55.1</td><td>63.8</td><td><strong>95.7</strong></td><td>12.8</td></tr>
+          <tr class="ours"><th scope="row">GeoMVT (Ours) (4K)</th><td><span aria-label="No">✗</span></td>
+            <td><u>78.4</u></td><td><u>86.3</u></td><td><u>92.9</u></td><td><u>1.2</u></td>
+            <td>90.1</td><td>93.8</td><td><u>97.9</u></td><td><u>3.1</u></td>
+            <td>48.4</td><td>57.8</td><td>89.1</td><td>3.7</td>
+            <td><u>63.6</u></td><td><u>72.0</u></td><td><strong>95.7</strong></td><td><u>9.2</u></td></tr>
+          <tr class="ours"><th scope="row">GeoMVT (Ours)</th><td><span aria-label="No">✗</span></td>
+            <td><strong>80.6</strong></td><td><strong>88.4</strong></td><td><u>92.9</u></td><td><strong>1.1</strong></td>
+            <td><u>90.4</u></td><td><u>94.1</u></td><td>97.8</td><td><strong>3.0</strong></td>
+            <td><u>56.6</u></td><td>66.1</td><td><u>90.2</u></td><td><u>2.5</u></td>
+            <td><strong>68.1</strong></td><td><strong>76.3</strong></td><td><strong>95.7</strong></td><td><strong>7.8</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Without depth input, GeoMVT surpasses MVTracker on DexYCB and Harmony4D. MVTracker leads on Panoptic Studio and MV-Kubric. GeoMVT reduces 3D error relative to MV-TAP on all four benchmarks using the same triangulation procedure.</p>
   </section>
   <section id="citation">
     <h2>BibTeX</h2>
     <button id="copy" aria-live="polite">Copy BibTeX</button>
-    <pre><code>@misc{chen2026geomvt,
-  title  = {{GeoMVT}: Rethinking Multi-View Point Tracking through Geometric Reasoning},
-  author = {Chen, Jiahong and Wang, Jinghao and Wang, Zi and Guan, Banglei and
-            Yang, Yueneng and Hu, Dewen and Yu, Qifeng},
-  year   = {2026},
-  url    = {https://chenjiahongbq.github.io/GeoMVT/}
+    <p class="source">Submission record on <a href="https://openreview.net/forum?id=Duy76BICen">OpenReview</a></p>
+    <pre><code>@inproceedings{
+anonymous2026geomvt,
+title={Geo{MVT}: Rethinking Multi-View Point Tracking through Geometric Reasoning},
+author={Anonymous},
+booktitle={Submitted to The Fifteenth International Conference on Learning Representations},
+year={2026},
+url={https://openreview.net/forum?id=Duy76BICen},
+note={under review}
 }</code></pre>
   </section>
 </main>
