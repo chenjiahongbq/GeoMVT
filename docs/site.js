@@ -74,7 +74,7 @@ all("[data-set], [data-scene]").forEach(button => {
 all("[data-model]").forEach(button => {
   button.onclick = () => {
     select("model", button.dataset.model);
-    column = ["mvtap", "geomvt", "gt"].indexOf(button.dataset.model);
+    column = button.dataset.model === "geomvt" ? 1 : 2;
     draw();
   };
 });

@@ -33,11 +33,7 @@
     <small>* Corresponding author</small>
   </div>
   <nav aria-label="Project links">
-    <a href="#videos"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>Videos</a>
-    <a href="#method"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Method</a>
-    <a href="#results"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></svg>Results</a>
-    <a href="https://github.com/chenjiahongbq/GeoMVT"><svg viewBox="0 0 24 24"><path d="M9 22v-3.5c-4.6 1.5-4.6-2.5-6-3M15 22v-4c0-1.1-.4-1.7-.9-2.1 3.4-.4 6.9-1.6 6.9-7a5 5 0 0 0-1.4-3.5C20 4.2 20 3 19.5 2c0 0-1.1-.5-4 1.3a14 14 0 0 0-7 0C5.6 1.5 4.5 2 4.5 2 4 3 4 4.2 4.4 5.4A5 5 0 0 0 3 9c0 5.3 3.5 6.5 6.9 6.9-.5.4-.9 1-.9 2.1v1"/></svg>GitHub</a>
-    <a href="#citation"><svg viewBox="0 0 24 24"><path d="M9 4C4 4 8 12 3 12c5 0 1 8 6 8M15 4c5 0 1 8 6 8-5 0-1 8-6 8"/></svg>BibTeX</a>
+    <a href="https://github.com/chenjiahongbq/GeoMVT"><svg viewBox="0 0 24 24"><path d="M9 22v-3.5c-4.6 1.5-4.6-2.5-6-3M15 22v-4c0-1.1-.4-1.7-.9-2.1 3.4-.4 6.9-1.6 6.9-7a5 5 0 0 0-1.4-3.5C20 4.2 20 3 19.5 2c0 0-1.1-.5-4 1.3a14 14 0 0 0-7 0C5.6 1.5 4.5 2 4.5 2 4 3 4 4.2 4.4 5.4A5 5 0 0 0 3 9c0 5.3 3.5 6.5 6.9 6.9-.5.4-.9 1-.9 2.1v1"/></svg>Code</a>
   </nav>
 </header>
 <main>
@@ -57,24 +53,19 @@
       </div>
       <div class="switch" role="group" aria-label="Tracking method">
         <button data-model="geomvt" aria-pressed="true">GeoMVT</button>
-        <button data-model="mvtap" aria-pressed="false">MV-TAP</button>
         <button data-model="gt" aria-pressed="false">Ground truth</button>
       </div>
       <button id="play">Play</button>
     </div>
-    <figcaption><strong>GeoMVT</strong> tracks the same points across camera views and recovers their 3D trajectories without depth input.</figcaption>
   </figure>
   <section class="abstract">
     <h2>Abstract</h2>
-    <p>We introduce <strong>GeoMVT</strong>, a depth-free multi-view point tracker for accurate 2D tracking and reliable 3D motion recovery. Our key idea is to use calibrated camera geometry to guide how views exchange information during tracking. Two stages work together: epipolar-guided geometric transform attention (EpiGTA) aggregates local correlations across views, and a geometry-guided transformer updates the point trajectories. The updated positions determine where to sample features and how to assess geometric compatibility in the next iteration.</p>
-    <p>We train GeoMVT on 12,000 synthetic multi-view sequences generated with Kubric. On four benchmarks, GeoMVT improves 2D tracking over existing multi-view trackers. Triangulating the resulting trajectories yields competitive 3D tracking, surpassing dedicated 3D trackers on multiple real-world benchmarks without depth input.</p>
+    <p>We introduce <strong>GeoMVT</strong>, a depth-free multi-view point tracker for accurate 2D tracking and reliable 3D motion recovery. Our key idea is to use calibrated camera geometry to guide how views exchange information during tracking. Two stages work together: epipolar-guided geometric transform attention (EpiGTA) aggregates local correlations across views, and a geometry-guided transformer updates the point trajectories. The updated positions determine where to sample features and how to assess geometric compatibility in the next iteration. We train GeoMVT on 12,000 synthetic multi-view sequences generated with Kubric. On four benchmarks, GeoMVT improves 2D tracking over existing multi-view trackers. Triangulating the resulting trajectories yields competitive 3D tracking, surpassing dedicated 3D trackers on multiple real-world benchmarks without depth input.</p>
   </section>
   <section id="method">
     <h2>Method</h2>
     <button class="zoom"><img loading="lazy" src="assets/pipeline.webp" alt="GeoMVT pipeline from multi-view RGB and camera calibration through correlation aggregation, iterative updates and triangulation"></button>
-    <p><strong>Cross-view correlation aggregation.</strong> A shared encoder extracts features from each frame. For each point, EpiGTA uses relative camera transformations to compare local correlations across views. Epipolar guidance reduces the weight of geometrically inconsistent observations.</p>
-    <p><strong>Geometry-guided iterative updates.</strong> The transformer refines positions, visibility and confidence across time, views and points. It keeps the geometric transformations but omits the epipolar penalty so that other views can help correct a drifting track.</p>
-    <p><strong>3D recovery.</strong> We triangulate the final 2D tracks, weighting each observation by predicted visibility and confidence.</p>
+    <p>GeoMVT extracts features from each frame with a shared encoder. At each iteration, EpiGTA uses relative camera transformations to compare local correlations across views and downweights observations that violate epipolar geometry. A geometry-guided transformer then updates point positions, visibility and confidence across time, views and points. It omits the epipolar penalty so that other views can help correct drifting tracks. The updated positions guide the next round of correlation sampling. At inference, we triangulate the final 2D tracks using the product of predicted visibility and confidence as the weight for each observation.</p>
   </section>
   <section id="videos">
     <h2>Qualitative Comparisons</h2>
